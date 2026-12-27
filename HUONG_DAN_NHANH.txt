@@ -1,0 +1,63 @@
+========================================================================
+ HƯỚNG DẪN CÀI ĐẶT & SỬ DỤNG NHANH (BẢN ĐÓNG GÓI ĐỘC LẬP v1.0)
+ Hệ thống Quản lý & Điều hành Công việc cấp Phòng
+========================================================================
+
+I. CÁCH CHẠY TRÊN MÁY TÍNH WINDOWS (DỄ NHẤT - CHỈ 2 BƯỚC)
+------------------------------------------------------------------------
+Bước 1 (Chỉ làm 1 lần đầu tiên nếu máy chưa có Node.js):
+  - Tải và cài đặt phần mềm miễn phí Node.js bản 22 LTS tại:
+    https://nodejs.org
+  - Mở tệp vừa tải, bấm Next -> Next -> Install cho đến khi hoàn tất.
+
+Bước 2 (Mở ứng dụng hàng ngày):
+  - Giải nén thư mục "Quan_Ly_Cong_Viec_Phong_v1.0.zip" ra ổ đĩa máy tính
+    (ví dụ: D:\QuanLyCongViecPhong).
+  - Nhấp đúp chuột vào tệp:  CHAY_UNG_DUNG_WINDOWS.bat
+  - Ở lần chạy đầu tiên, cửa sổ sẽ tự động tải vài thư viện nhỏ (~10 giây),
+    sau đó tự động mở trình duyệt Web lên tại địa chỉ:
+      http://localhost:3001
+  - Lưu ý: Giữ cửa sổ dòng lệnh màu đen thu nhỏ dưới thanh Taskbar trong
+    suốt thời gian phòng đang làm việc.
+
+II. CÁCH ĐỂ CẢ PHÒNG (LÃNH ĐẠO & CÁN BỘ) CÙNG ĐĂNG NHẬP TRONG MẠNG CƠ QUAN
+------------------------------------------------------------------------
+1. Chọn 1 máy tính cố định tại phòng (luôn bật trong giờ hành chính) để
+   chạy tệp CHAY_UNG_DUNG_WINDOWS.bat.
+2. Trên màn hình đen khi khởi động (hoặc trong mục "Nhân sự & Đơn vị" của
+   Trưởng phòng), hệ thống sẽ hiện sẵn dòng:
+     "Địa chỉ mạng nội bộ (LAN) cho phòng: http://192.168.x.x:3001"
+3. Gửi đường dẫn http://192.168.x.x:3001 đó qua Zalo nhóm phòng.
+   Tất cả Lãnh đạo và Cán bộ kết nối cùng mạng dây LAN hoặc cùng Wi-Fi cơ quan
+   đều mở được ngay trên máy tính hoặc điện thoại của mình!
+   (Nếu máy tính khác chưa vào được, khi Windows hỏi "Windows Defender Firewall"
+    ở lần chạy đầu tiên, hãy tích chọn "Private networks" và bấm "Allow access").
+
+III. TÀI KHOẢN ĐĂNG NHẬP BAN ĐẦU & CHUYỂN SANG DÙNG CHÍNH THỨC
+------------------------------------------------------------------------
+1. Tài khoản Trưởng phòng mặc định ban đầu:
+   - Tên đăng nhập:  truongphong
+   - Mật khẩu:       123456
+2. Chuẩn bị dùng thật cho phòng:
+   - Vào mục "Nhân sự & Đơn vị" (menu bên trái):
+     + Sửa lại đúng "Tên Phòng chuyên môn" và "Tên Cơ quan" rồi bấm Lưu.
+     + Sửa hoặc thêm mới tài khoản thực tế cho các Phó phòng, Chuyên viên
+       (nhớ đổi mật khẩu khác 123456 để bảo mật).
+     + Bấm nút "Xóa công việc mẫu" để dọn sạch các đầu việc mẫu thử nghiệm,
+       bắt đầu giao việc thật từ mã CV-2026-001.
+
+IV. SAO LƯU DỮ LIỆU AN TOÀN
+------------------------------------------------------------------------
+- Toàn bộ cơ sở dữ liệu nằm gọn trong thư mục "data/" và các văn bản đính kèm
+  nằm trong thư mục "uploads/".
+- Định kỳ hàng tuần/tháng, Trưởng phòng có thể bấm nút "Sao lưu dữ liệu (.DB)"
+  ngay trong mục "Nhân sự & Đơn vị" (hoặc sao chép 2 thư mục data/ và uploads/
+  sang USB / Google Drive).
+
+V. TRIỂN KHAI LÊN MÁY CHỦ CƠ QUAN / CLOUD CHẠY 24/7 (DÀNH CHO CÁN BỘ CNTT)
+------------------------------------------------------------------------
+- Gói cài đặt đã tích hợp sẵn Dockerfile và docker-compose.yml.
+- Trên máy chủ có cài Docker, chỉ cần chạy 1 lệnh duy nhất:
+    docker compose up -d
+- Ứng dụng sẽ tự chạy ngầm 24/7 tại cổng 3001 và tự khởi động lại khi máy chủ bật.
+========================================================================

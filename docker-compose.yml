@@ -1,0 +1,13 @@
+services:
+  quan-ly-cong-viec:
+    build: .
+    container_name: quan-ly-cong-viec-phong
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+    environment:
+      - PORT=3001
+      - JWT_SECRET=thay-doi-chuoi-bi-mat-nay-khi-trien-khai-may-chu
+    restart: unless-stopped

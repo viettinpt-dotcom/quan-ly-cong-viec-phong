@@ -1,0 +1,13 @@
+# Thư viện cài đặt tự động
+node_modules/
+
+# Cơ sở dữ liệu nội bộ & Tệp văn bản đính kèm thực tế của phòng (không đẩy lên GitHub để bảo mật)
+data/
+uploads/
+
+# Tệp cấu hình môi trường & Nhật ký
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
